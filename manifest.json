@@ -1,0 +1,53 @@
+{
+  "manifest_version": 3,
+  "name": "FocusShield - Block Facebook & YouTube Shorts",
+  "version": "0.0.0.1",
+  "description": "Block Facebook, Instagram, TikTok, Messenger, and YouTube Shorts with Strict Mode and a deterrent alarm.",
+  "permissions": [
+    "declarativeNetRequest",
+    "storage",
+    "tabs",
+    "offscreen"
+  ],
+  "host_permissions": [
+    "*://*.facebook.com/*",
+    "*://*.fb.com/*",
+    "*://*.fb.watch/*",
+    "*://*.messenger.com/*",
+    "*://*.instagram.com/*",
+    "*://*.instagr.am/*",
+    "*://*.tiktok.com/*",
+    "*://*.youtube.com/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.youtube.com/*"],
+      "css": ["youtube-shorts.css"],
+      "js": ["youtube-shorts.js"],
+      "run_at": "document_start"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "FocusShield",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["blocked.html", "blocked.css", "blocked.js", "sounds/alarm.wav"],
+      "matches": ["<all_urls>"]
+    }
+  ]
+}

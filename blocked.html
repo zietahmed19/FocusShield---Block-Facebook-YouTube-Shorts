@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stay Focused — Blocked by FocusShield</title>
+  <link rel="stylesheet" href="blocked.css">
+</head>
+<body>
+  <main class="container">
+    <div class="card">
+      <div class="badge" id="site-badge">Distraction Blocked</div>
+      <div class="icon-wrap" aria-hidden="true">
+        <svg viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          <path d="m9 12 2 2 4-4"></path>
+        </svg>
+      </div>
+
+      <h1 id="headline">Stay focused — distraction blocked</h1>
+      <p class="message" id="submessage">
+        Take a deep breath. Your attention is worth protecting.
+      </p>
+      <p class="alarm-notice hidden" id="alarm-notice">
+        Deterrent alarm active — close this tab or return to focus to silence it (5s min).
+      </p>
+
+      <div class="stats-box">
+        <div class="stat-main">
+          <span class="stat-number" id="total-count">0</span>
+          <span class="stat-label">Distractions blocked today</span>
+        </div>
+        <div class="stat-breakdown">
+          <span>Facebook: <strong id="fb-count">0</strong></span>
+          <span>Instagram: <strong id="ig-count">0</strong></span>
+          <span>TikTok: <strong id="tiktok-count">0</strong></span>
+          <span>Shorts: <strong id="shorts-count">0</strong></span>
+          <span>Messenger: <strong id="messenger-count">0</strong></span>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="go-back-btn" class="btn btn-primary" type="button">Return to Focus</button>
+        <button id="close-tab-btn" class="btn btn-secondary" type="button">Close Tab</button>
+      </div>
+    </div>
+  </main>
+  <script src="blocked.js"></script>
+</body>
+</html>

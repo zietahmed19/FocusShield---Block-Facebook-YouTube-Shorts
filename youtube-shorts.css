@@ -1,0 +1,44 @@
+/* Hide all YouTube Shorts surfaces only when html.focusshield-hide-shorts is active */
+
+/* Left sidebar (expanded & mini) */
+html.focusshield-hide-shorts ytd-guide-entry-renderer:has(a[title="Shorts"]),
+html.focusshield-hide-shorts ytd-guide-entry-renderer:has(a[href="/shorts"]),
+html.focusshield-hide-shorts ytd-guide-entry-renderer:has(a[href^="/shorts/"]),
+html.focusshield-hide-shorts ytd-mini-guide-entry-renderer:has(a[title="Shorts"]),
+html.focusshield-hide-shorts ytd-mini-guide-entry-renderer:has(a[href="/shorts"]),
+html.focusshield-hide-shorts ytd-mini-guide-entry-renderer:has(a[href^="/shorts/"]) {
+  display: none !important;
+}
+
+/* Shorts shelves on Home, Subscriptions, Watch, and Search */
+html.focusshield-hide-shorts ytd-rich-shelf-renderer[is-shorts],
+html.focusshield-hide-shorts ytd-reel-shelf-renderer,
+html.focusshield-hide-shorts grid-shelf-view-model:has(a[href^="/shorts/"]),
+html.focusshield-hide-shorts ytd-rich-section-renderer:has(ytd-rich-shelf-renderer[is-shorts]),
+html.focusshield-hide-shorts ytd-rich-section-renderer:has(ytm-shorts-lockup-view-model),
+html.focusshield-hide-shorts ytd-item-section-renderer:has(ytd-reel-shelf-renderer) {
+  display: none !important;
+}
+
+/* Individual Shorts cards in feeds, search results, and recommendations */
+html.focusshield-hide-shorts ytd-video-renderer:has(a[href^="/shorts/"]),
+html.focusshield-hide-shorts ytd-grid-video-renderer:has(a[href^="/shorts/"]),
+html.focusshield-hide-shorts ytd-compact-video-renderer:has(a[href^="/shorts/"]),
+html.focusshield-hide-shorts ytd-rich-item-renderer:has(a[href^="/shorts/"]),
+html.focusshield-hide-shorts ytm-shorts-lockup-view-model,
+html.focusshield-hide-shorts ytm-shorts-lockup-view-model-v2 {
+  display: none !important;
+}
+
+/* Channel page Shorts tab */
+html.focusshield-hide-shorts yt-tab-shape[tab-title="Shorts"],
+html.focusshield-hide-shorts tp-yt-paper-tab:has(a[href$="/shorts"]) {
+  display: none !important;
+}
+
+/* Mobile YouTube (m.youtube.com) Shorts UI */
+html.focusshield-hide-shorts ytm-pivot-bar-item-renderer:has(.pivot-shorts),
+html.focusshield-hide-shorts ytm-reel-shelf-renderer,
+html.focusshield-hide-shorts ytm-rich-section-renderer:has(ytm-shorts-lockup-view-model) {
+  display: none !important;
+}

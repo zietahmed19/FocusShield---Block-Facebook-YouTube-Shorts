@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FocusShield</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+            <path d="m9 12 2 2 4-4"></path>
+          </svg>
+        </div>
+        <div>
+          <h1>FocusShield</h1>
+          <p class="subtitle">Brave Distraction Blocker</p>
+        </div>
+      </div>
+      <span class="status-pill" id="status-pill">Active</span>
+    </header>
+
+    <section class="stats-card">
+      <div class="stats-top">
+        <span class="stats-label">Blocked Today</span>
+        <span class="stats-total" id="stat-total">0</span>
+      </div>
+      <div class="stats-pills">
+        <span class="pill">FB: <strong id="stat-fb">0</strong></span>
+        <span class="pill">IG: <strong id="stat-ig">0</strong></span>
+        <span class="pill">TikTok: <strong id="stat-tiktok">0</strong></span>
+        <span class="pill">Shorts: <strong id="stat-shorts">0</strong></span>
+        <span class="pill">Msg: <strong id="stat-messenger">0</strong></span>
+      </div>
+    </section>
+
+    <section class="controls">
+      <label class="toggle-row" for="toggle-facebook">
+        <div class="toggle-info">
+          <span class="toggle-title">Block Facebook</span>
+          <span class="toggle-desc">facebook.com, fb.com, fb.watch</span>
+        </div>
+        <input type="checkbox" id="toggle-facebook" class="switch-input">
+        <span class="switch-track"></span>
+      </label>
+
+      <label class="toggle-row" for="toggle-instagram">
+        <div class="toggle-info">
+          <span class="toggle-title">Block Instagram</span>
+          <span class="toggle-desc">instagram.com, instagr.am</span>
+        </div>
+        <input type="checkbox" id="toggle-instagram" class="switch-input">
+        <span class="switch-track"></span>
+      </label>
+
+      <label class="toggle-row" for="toggle-tiktok">
+        <div class="toggle-info">
+          <span class="toggle-title">Block TikTok</span>
+          <span class="toggle-desc">tiktok.com</span>
+        </div>
+        <input type="checkbox" id="toggle-tiktok" class="switch-input">
+        <span class="switch-track"></span>
+      </label>
+
+      <label class="toggle-row" for="toggle-shorts">
+        <div class="toggle-info">
+          <span class="toggle-title">Block YouTube Shorts</span>
+          <span class="toggle-desc">Hides Shorts UI &amp; blocks /shorts/</span>
+        </div>
+        <input type="checkbox" id="toggle-shorts" class="switch-input">
+        <span class="switch-track"></span>
+      </label>
+
+      <label class="toggle-row" for="toggle-messenger">
+        <div class="toggle-info">
+          <span class="toggle-title">Block Messenger</span>
+          <span class="toggle-desc">Optional: messenger.com</span>
+        </div>
+        <input type="checkbox" id="toggle-messenger" class="switch-input">
+        <span class="switch-track"></span>
+      </label>
+
+      <div class="divider"></div>
+
+      <div class="toggle-row alarm-row">
+        <label class="alarm-label" for="toggle-alarm">
+          <div class="toggle-info">
+            <span class="toggle-title">Annoying Alarm Sound</span>
+            <span class="toggle-desc">Plays alarm.wav when a block triggers</span>
+          </div>
+        </label>
+        <div class="alarm-controls">
+          <button type="button" id="test-sound-btn" class="btn-mini">Test</button>
+          <label class="switch-label" for="toggle-alarm">
+            <input type="checkbox" id="toggle-alarm" class="switch-input">
+            <span class="switch-track"></span>
+          </label>
+        </div>
+      </div>
+
+      <label class="toggle-row strict-row" for="toggle-strict">
+        <div class="toggle-info">
+          <span class="toggle-title">Strict Mode</span>
+          <span class="toggle-desc">30s cooldown + typing check to disable</span>
+        </div>
+        <input type="checkbox" id="toggle-strict" class="switch-input">
+        <span class="switch-track"></span>
+      </label>
+    </section>
+
+    <footer class="footer">
+      100% local · No tracking · No external requests
+    </footer>
+  </div>
+
+  <!-- Anti-Impulse Friction Modal (shown when Strict Mode is enabled and user tries to turn off a protection) -->
+  <div class="modal-backdrop hidden" id="friction-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal">
+      <h2 id="modal-title">Pause &amp; Confirm</h2>
+      <p class="modal-desc" id="modal-desc">
+        Strict Mode is active. Wait for the cooldown and type the phrase below to disable this protection.
+      </p>
+
+      <div class="timer-wrap">
+        <div class="timer-header">
+          <span>Cooldown remaining</span>
+          <strong id="countdown-text">30s</strong>
+        </div>
+        <div class="progress-bar">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+      </div>
+
+      <div class="challenge-wrap">
+        <label for="challenge-input" class="challenge-label">
+          Type exactly: <code id="challenge-phrase">I choose to break my focus</code>
+        </label>
+        <input
+          type="text"
+          id="challenge-input"
+          class="challenge-input"
+          autocomplete="off"
+          spellcheck="false"
+          placeholder="Type the phrase above..."
+        >
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" id="cancel-disable-btn" class="btn btn-primary">Stay Focused</button>
+        <button type="button" id="confirm-disable-btn" class="btn btn-danger" disabled>Confirm Disable</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
